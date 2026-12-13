@@ -36,29 +36,29 @@ Considere um sólido elástico linear, isotrópico e homogêneo ocupando um dom�
 A partir das propriedades físicas isotrópicas de entrada — módulo de cisalhamento $G$ ($\mu > 0$), coeficiente de Poisson $\nu$ ($-1 < \nu < 0{,}5$), condutividade térmica $k_t > 0$ e coeficiente de dilatação térmica linear $\alpha_t$ — calculam-se automaticamente o módulo de Young $E$, a primeira constante de Lamé $\lambda$, o módulo termoelástico $\gamma_t$ e o fator de acoplamento de contorno $\beta_t$:
 
 $$
-E = 2G(1 + \nu), \qquad \lambda = \frac{2G\nu}{1 - 2\nu}, \qquad \gamma_t = (3\lambda + 2G)\alpha_t = \frac{2G(1 + \nu)}{1 - 2\nu}\,\alpha_t, \qquad \beta_t = \frac{\gamma_t}{\lambda + 2G} = \frac{1 + \nu}{1 - \nu}\,\alpha_t
+E = 2G(1 + \nu), \qquad \lambda = \frac{2G\nu}{1 - 2\nu}, \qquad \gamma_t = (3\lambda + 2G)\alpha_t = \frac{2G(1 + \nu)}{1 - 2\nu}\alpha_t, \qquad \beta_t = \frac{\gamma_t}{\lambda + 2G} = \frac{1 + \nu}{1 - \nu}\alpha_t
 $$
 
-As relações constitutivas de **Duhamel–Neumann** ($i, j, k \in \{1, 2, 3\}$) e a lei de condução de calor de **Fourier** escrevem-se:
+As relações constitutivas de **Duhamel–Neumann** ($i, j, k \in \lbrace 1, 2, 3 \rbrace$) e a lei de condução de calor de **Fourier** escrevem-se:
 
 $$
-\sigma_{ij} = \lambda\,u_{k,k}\,\delta_{ij} + G\left(u_{i,j} + u_{j,i}\right) - \gamma_t\,\theta\,\delta_{ij}, \qquad q_i = -k_t\,\theta_{,i}
+\sigma_{ij} = \lambda u_{k,k} \delta_{ij} + G\left(u_{i,j} + u_{j,i}\right) - \gamma_t \theta \delta_{ij}, \qquad q_i = -k_t \theta_{,i}
 $$
 
 onde $\theta = T - T_0$ representa a variação estacionária de temperatura em relação ao estado natural livre de tensões. As equações governantes de condução estacionária (**Laplace 3D**) e de equilíbrio termoelástico (**Navier–Duhamel–Neumann 3D**) são:
 
 $$
-k_t\,\theta_{,jj} = 0
+k_t \theta_{,jj} = 0
 $$
 
 $$
-G\,u_{i,jj} + (\lambda + G)\,u_{j,ji} - \gamma_t\,\theta_{,i} = 0 \qquad (i = 1, 2, 3)
+G u_{i,jj} + (\lambda + G) u_{j,ji} - \gamma_t \theta_{,i} = 0 \qquad (i = 1, 2, 3)
 $$
 
 Sobre o contorno $\Gamma$, definem-se as **trações termoelásticas totais** $t_i$ (já incorporando a parcela térmica $-\gamma_t \theta n_i$) e o **fluxo de calor normal externo** $q_n$:
 
 $$
-t_i = \sigma_{ij} n_j = \lambda\,u_{k,k}\,n_i + G\left(u_{i,j} + u_{j,i}\right)n_j - \gamma_t\,\theta\,n_i, \qquad q_n = \mathbf{q}\cdot\mathbf{n} = -k_t\frac{\partial \theta}{\partial n}
+t_i = \sigma_{ij} n_j = \lambda u_{k,k} n_i + G\left(u_{i,j} + u_{j,i}\right)n_j - \gamma_t \theta n_i, \qquad q_n = \mathbf{q}\cdot\mathbf{n} = -k_t\frac{\partial \theta}{\partial n}
 $$
 
 ### 1.2 Transformação de Domínio ao Contorno de Rizzo & Shippy (1977) em 3D
@@ -66,25 +66,25 @@ $$
 Aplicando o teorema de reciprocidade de Betti entre o campo termoelástico $(u_j, \theta, \sigma_{jk})$ e a solução fundamental isotérmica 3D de **Kelvin** $(U_{ij}^{\ast}, T_{ij}^{\ast})$ para uma força concentrada unitária aplicada no ponto fonte $\boldsymbol{\xi} = (\xi_1, \xi_2, \xi_3)$, surge inicialmente uma integral de volume térmica:
 
 $$
-c_{ij}(\boldsymbol{\xi})\,u_j(\boldsymbol{\xi}) + \int_{\Gamma} T_{ij}^{\ast}(\boldsymbol{\xi}, \mathbf{x})\,u_j(\mathbf{x})\,\mathrm{d}\Gamma = \int_{\Gamma} U_{ij}^{\ast}(\boldsymbol{\xi}, \mathbf{x})\,t_j(\mathbf{x})\,\mathrm{d}\Gamma + \gamma_t \int_{\Omega} U_{ik,k}^{\ast}(\boldsymbol{\xi}, \mathbf{x})\,\theta(\mathbf{x})\,\mathrm{d}\Omega
+c_{ij}(\boldsymbol{\xi}) u_j(\boldsymbol{\xi}) + \int_{\Gamma} T_{ij}^{\ast}(\boldsymbol{\xi}, \mathbf{x}) u_j(\mathbf{x}) \mspace{3mu} \mathrm{d}\Gamma = \int_{\Gamma} U_{ij}^{\ast}(\boldsymbol{\xi}, \mathbf{x}) t_j(\mathbf{x}) \mspace{3mu} \mathrm{d}\Gamma + \gamma_t \int_{\Omega} U_{ik,k}^{\ast}(\boldsymbol{\xi}, \mathbf{x}) \theta(\mathbf{x}) \mspace{3mu} \mathrm{d}\Omega
 $$
 
 Sejam $\mathbf{r} = \mathbf{x} - \boldsymbol{\xi}$, $r = \lVert \mathbf{x} - \boldsymbol{\xi} \rVert$, $r_{,i} = r_i / r$ e $\partial r / \partial n = r_{,k} n_k$. Em 3D, a divergência da solução fundamental de Kelvin vale:
 
 $$
-\gamma_t\,U_{ik,k}^{\ast}(\boldsymbol{\xi}, \mathbf{x}) = -\frac{\beta_t}{4\pi}\,\frac{r_{,i}}{r^2}
+\gamma_t U_{ik,k}^{\ast}(\boldsymbol{\xi}, \mathbf{x}) = -\frac{\beta_t}{4\pi}\frac{r_{,i}}{r^2}
 $$
 
 Introduzindo o potencial auxiliar harmônico-biarmônico 3D de **Rizzo & Shippy**:
 
 $$
-\Psi_i(\boldsymbol{\xi}, \mathbf{x}) = \frac{\beta_t}{8\pi}\,r_{,i}, \qquad \nabla_{\mathbf{x}}^2 \Psi_i(\boldsymbol{\xi}, \mathbf{x}) = -\frac{\beta_t}{4\pi}\,\frac{r_{,i}}{r^2} = \gamma_t\,U_{ik,k}^{\ast}(\boldsymbol{\xi}, \mathbf{x})
+\Psi_i(\boldsymbol{\xi}, \mathbf{x}) = \frac{\beta_t}{8\pi} r_{,i}, \qquad \nabla_{\mathbf{x}}^2 \Psi_i(\boldsymbol{\xi}, \mathbf{x}) = -\frac{\beta_t}{4\pi}\frac{r_{,i}}{r^2} = \gamma_t U_{ik,k}^{\ast}(\boldsymbol{\xi}, \mathbf{x})
 $$
 
 e aplicando a segunda identidade de Green sobre $\Omega \setminus B_{\varepsilon}(\boldsymbol{\xi})$ com $\nabla^2 \theta = 0$ e $\partial \theta / \partial n = -q_n / k_t$, verifica-se que sobre a esfera infinitesimal $\partial B_{\varepsilon}$ tem-se $\partial \Psi_i / \partial n_{\varepsilon} \equiv 0$ e $\lVert \Psi_i \rVert = O(1)$, de modo que o limite $\varepsilon \to 0$ **não produz nenhum termo livre adicional** (nem no interior, nem em superfícies suaves, nem em arestas ou vértices). A integral de domínio reduz-se exatamente a integrais de superfície sobre $\Gamma$:
 
 $$
-\gamma_t \int_{\Omega} U_{ik,k}^{\ast}\,\theta\,\mathrm{d}\Omega = \int_{\Gamma} \frac{\partial \Psi_i}{\partial n}\,\theta\,\mathrm{d}\Gamma + \int_{\Gamma} \frac{\Psi_i}{k_t}\,q_n\,\mathrm{d}\Gamma
+\gamma_t \int_{\Omega} U_{ik,k}^{\ast} \theta \mspace{3mu} \mathrm{d}\Omega = \int_{\Gamma} \frac{\partial \Psi_i}{\partial n} \theta \mspace{3mu} \mathrm{d}\Gamma + \int_{\Gamma} \frac{\Psi_i}{k_t} q_n \mspace{3mu} \mathrm{d}\Gamma
 $$
 
 ### 1.3 Equação Integral de Contorno Acoplada $4 \times 4$ e Soluções Fundamentais 3D
@@ -92,55 +92,55 @@ $$
 Agrupando os **4 graus de liberdade reais** por nó de contorno — variáveis primárias nodais contínuas $\mathbf{u} = [u_x, u_y, u_z, \theta]^T$ e variáveis secundárias locais por elemento $\mathbf{t} = [t_x, t_y, t_z, q_n]^T$ (suportando descontinuidades de tração e fluxo em arestas e quinas 3D) — obtém-se a Equação Integral de Contorno acoplada:
 
 $$
-\mathbf{c}(\boldsymbol{\xi})\,\mathbf{u}(\boldsymbol{\xi}) + \int_{\Gamma} \mathbf{T}^{\ast}(\boldsymbol{\xi}, \mathbf{x})\,\mathbf{u}(\mathbf{x})\,\mathrm{d}\Gamma(\mathbf{x}) = \int_{\Gamma} \mathbf{U}^{\ast}(\boldsymbol{\xi}, \mathbf{x})\,\mathbf{t}(\mathbf{x})\,\mathrm{d}\Gamma(\mathbf{x})
+\mathbf{c}(\boldsymbol{\xi}) \mathbf{u}(\boldsymbol{\xi}) + \int_{\Gamma} \mathbf{T}^{\ast}(\boldsymbol{\xi}, \mathbf{x}) \mathbf{u}(\mathbf{x}) \mspace{3mu} \mathrm{d}\Gamma(\mathbf{x}) = \int_{\Gamma} \mathbf{U}^{\ast}(\boldsymbol{\xi}, \mathbf{x}) \mathbf{t}(\mathbf{x}) \mspace{3mu} \mathrm{d}\Gamma(\mathbf{x})
 $$
 
-com núcleos reais $4 \times 4$ dados para $i, j \in \{1, 2, 3\}$ (e $U_{4j}^{\ast} = T_{4j}^{\ast} = 0$):
+com núcleos reais $4 \times 4$ dados para $i, j \in \lbrace 1, 2, 3 \rbrace$ (e $U_{4j}^{\ast} = T_{4j}^{\ast} = 0$):
 
-1. **Bloco elastoestático 3D de Kelvin ($3 \times 3$):**
-
-$$
-U_{ij}^{\ast}(\boldsymbol{\xi}, \mathbf{x}) = \frac{1}{16\pi G(1 - \nu)\,r}\left[(3 - 4\nu)\delta_{ij} + r_{,i} r_{,j}\right]
-$$
+**Bloco 1 — Elastoestática 3D de Kelvin ($3 \times 3$):**
 
 $$
-T_{ij}^{\ast}(\boldsymbol{\xi}, \mathbf{x}) = -\frac{1}{8\pi(1 - \nu)\,r^2}\left\{\frac{\partial r}{\partial n}\left[(1 - 2\nu)\delta_{ij} + 3 r_{,i} r_{,j}\right] + (1 - 2\nu)\left(n_i r_{,j} - n_j r_{,i}\right)\right\}
+U_{ij}^{\ast}(\boldsymbol{\xi}, \mathbf{x}) = \frac{1}{16\pi G(1 - \nu) r}\left[(3 - 4\nu)\delta_{ij} + r_{,i} r_{,j}\right]
 $$
 
-2. **Bloco de acoplamento termoelástico 3D de Rizzo & Shippy ($3 \times 1$):**
-
 $$
-U_{i4}^{\ast}(\boldsymbol{\xi}, \mathbf{x}) = P_i^{\ast}(\boldsymbol{\xi}, \mathbf{x}) = \frac{\beta_t}{8\pi k_t}\,r_{,i}, \qquad T_{i4}^{\ast}(\boldsymbol{\xi}, \mathbf{x}) = Q_i^{\ast}(\boldsymbol{\xi}, \mathbf{x}) = -\frac{\beta_t}{8\pi r}\left(n_i - r_{,i}\frac{\partial r}{\partial n}\right)
+T_{ij}^{\ast}(\boldsymbol{\xi}, \mathbf{x}) = -\frac{1}{8\pi(1 - \nu) r^2}\left\lbrace \frac{\partial r}{\partial n}\left[(1 - 2\nu)\delta_{ij} + 3 r_{,i} r_{,j}\right] + (1 - 2\nu)\left(n_i r_{,j} - n_j r_{,i}\right)\right\rbrace
 $$
 
-3. **Bloco térmico 3D de Laplace ($1 \times 1$, consistente com $q_n = -k_t\,\partial \theta / \partial n$):**
+**Bloco 2 — Acoplamento termoelástico 3D de Rizzo & Shippy ($3 \times 1$):**
 
 $$
-U_{44}^{\ast}(\boldsymbol{\xi}, \mathbf{x}) = -\frac{1}{4\pi k_t\,r}, \qquad T_{44}^{\ast}(\boldsymbol{\xi}, \mathbf{x}) = -\frac{1}{4\pi r^2}\frac{\partial r}{\partial n}
+U_{i4}^{\ast}(\boldsymbol{\xi}, \mathbf{x}) = P_i^{\ast}(\boldsymbol{\xi}, \mathbf{x}) = \frac{\beta_t}{8\pi k_t} r_{,i}, \qquad T_{i4}^{\ast}(\boldsymbol{\xi}, \mathbf{x}) = Q_i^{\ast}(\boldsymbol{\xi}, \mathbf{x}) = -\frac{\beta_t}{8\pi r}\left(n_i - r_{,i}\frac{\partial r}{\partial n}\right)
+$$
+
+**Bloco 3 — Condução térmica 3D de Laplace ($1 \times 1$, consistente com $q_n = -k_t \partial \theta / \partial n$):**
+
+$$
+U_{44}^{\ast}(\boldsymbol{\xi}, \mathbf{x}) = -\frac{1}{4\pi k_t r}, \qquad T_{44}^{\ast}(\boldsymbol{\xi}, \mathbf{x}) = -\frac{1}{4\pi r^2}\frac{\partial r}{\partial n}
 $$
 
 ### 1.4 Identidades Integrais 3D para Fluxo de Calor e Tensões nos Pontos Internos
 
-Para qualquer ponto interno $\boldsymbol{\xi} \in \Omega$ ($\mathbf{c}(\boldsymbol{\xi}) = \mathbf{I}$), a diferenciação exata sob o sinal da integral em relação às coordenadas do ponto fonte $\xi_l$ fornece o vetor fluxo de calor interno $q_l(\boldsymbol{\xi}) = -k_t\,\partial \theta / \partial \xi_l$:
+Para qualquer ponto interno $\boldsymbol{\xi} \in \Omega$ ($\mathbf{c}(\boldsymbol{\xi}) = \mathbf{I}$), a diferenciação exata sob o sinal da integral em relação às coordenadas do ponto fonte $\xi_l$ fornece o vetor fluxo de calor interno $q_l(\boldsymbol{\xi}) = -k_t \partial \theta / \partial \xi_l$:
 
 $$
-q_l(\boldsymbol{\xi}) = \int_{\Gamma} \frac{r_{,l}}{4\pi r^2}\,q_n(\mathbf{x})\,\mathrm{d}\Gamma - \int_{\Gamma} \frac{k_t}{4\pi r^3}\left(3 r_{,l}\frac{\partial r}{\partial n} - n_l\right)\theta(\mathbf{x})\,\mathrm{d}\Gamma
+q_l(\boldsymbol{\xi}) = \int_{\Gamma} \frac{r_{,l}}{4\pi r^2} q_n(\mathbf{x}) \mspace{3mu} \mathrm{d}\Gamma - \int_{\Gamma} \frac{k_t}{4\pi r^3}\left(3 r_{,l}\frac{\partial r}{\partial n} - n_l\right)\theta(\mathbf{x}) \mspace{3mu} \mathrm{d}\Gamma
 $$
 
 e o tensor completo de tensões termoelásticas totais $\sigma_{ij}(\boldsymbol{\xi})$ (identidade de Somigliana combinada às derivadas dos núcleos de Rizzo–Shippy e ao termo livre constitutivo de Duhamel–Neumann $-\gamma_t \theta(\boldsymbol{\xi})\delta_{ij}$):
 
 $$
-\sigma_{ij}(\boldsymbol{\xi}) = \int_{\Gamma} D_{kij}^{\ast}\,t_k\,\mathrm{d}\Gamma - \int_{\Gamma} S_{kij}^{\ast}\,u_k\,\mathrm{d}\Gamma + \int_{\Gamma} D_{ij}^{\theta,\ast}\,q_n\,\mathrm{d}\Gamma - \int_{\Gamma} S_{ij}^{\theta,\ast}\,\theta\,\mathrm{d}\Gamma - \gamma_t\,\theta(\boldsymbol{\xi})\,\delta_{ij}
+\sigma_{ij}(\boldsymbol{\xi}) = \int_{\Gamma} D_{kij}^{\ast} t_k \mspace{3mu} \mathrm{d}\Gamma - \int_{\Gamma} S_{kij}^{\ast} u_k \mspace{3mu} \mathrm{d}\Gamma + \int_{\Gamma} D_{ij}^{\theta,\ast} q_n \mspace{3mu} \mathrm{d}\Gamma - \int_{\Gamma} S_{ij}^{\theta,\ast} \theta \mspace{3mu} \mathrm{d}\Gamma - \gamma_t \theta(\boldsymbol{\xi}) \delta_{ij}
 $$
 
 onde os núcleos térmicos de tensão $D_{ij}^{\theta,\ast}$ e $S_{ij}^{\theta,\ast}$ valem:
 
 $$
-D_{ij}^{\theta,\ast}(\boldsymbol{\xi}, \mathbf{x}) = -\frac{\gamma_t}{8\pi k_t(1 - \nu)\,r}\left[\delta_{ij} - (1 - 2\nu) r_{,i} r_{,j}\right]
+D_{ij}^{\theta,\ast}(\boldsymbol{\xi}, \mathbf{x}) = -\frac{\gamma_t}{8\pi k_t(1 - \nu) r}\left[\delta_{ij} - (1 - 2\nu) r_{,i} r_{,j}\right]
 $$
 
 $$
-S_{ij}^{\theta,\ast}(\boldsymbol{\xi}, \mathbf{x}) = -\frac{\gamma_t}{8\pi(1 - \nu)\,r^2}\left[\frac{\partial r}{\partial n}\,\delta_{ij} + (1 - 2\nu)\left(n_i r_{,j} + r_{,i} n_j - 3 r_{,i} r_{,j}\frac{\partial r}{\partial n}\right)\right]
+S_{ij}^{\theta,\ast}(\boldsymbol{\xi}, \mathbf{x}) = -\frac{\gamma_t}{8\pi(1 - \nu) r^2}\left[\frac{\partial r}{\partial n} \delta_{ij} + (1 - 2\nu)\left(n_i r_{,j} + r_{,i} n_j - 3 r_{,i} r_{,j}\frac{\partial r}{\partial n}\right)\right]
 $$
 
 ---
@@ -160,8 +160,10 @@ Seguindo exatamente o padrão dos projetos 3D de referência (`potential3D` e `B
 
 - **Elementos regulares distantes**: quadratura de Gauss–Legendre $6 \times 6$ (36 pontos) em `quad9` e quadratura mista Gauss–Legendre / Gauss–Jacobi $4 \times 4$ (16 pontos) em `tri6`, pré-calculada em paralelo com OpenMP (`bem_geometry`).
 - **Elementos vizinhos quase-singulares**: comutação automática para quadratura de alta ordem $12 \times 12$ (Gauss–Legendre em `quad9` e mapeamento de Duffy em `tri6`) quando a distância do ponto fonte ao centróide do elemento satisfaz $d \le 3 R_{\mathrm{elem}}$. Nos pontos internos, utiliza-se quadratura adaptativa $32 \times 32$ para elementos próximos.
-- **Elementos singulares ($\boldsymbol{\xi} \in \Gamma_e$)**: o domínio intrínseco é subdividido em subtriângulos irradiando do nó singular (2, 3 ou 4 subtriângulos em `quad9`; 1 ou 2 em `tri6`) e integrado pela **transformação polar / quadrilátero colapsado de Lachat–Watson** ($8 \times 8$ pontos de Gauss por subtriângulo). O fator Jacobiano polar $O(r)$ cancela analiticamente todas as singularidades fracas $O(1/r)$ de $U_{ij}^{\ast}$, $U_{44}^{\ast}$ e $Q_i^{\ast}$ (inclusive para $k = \text{local\_node}$!) e regulariza $P_i^{\ast} = O(1)$.
-- **Blocos diagonais fortemente singulares de $[\mathbf{H}]$**: os blocos $3 \times 3$ mecânicos e $1 \times 1$ térmico na diagonal $(i, i)$ são obtidos simultaneamente com os coeficientes de salto geométrico $\mathbf{c}(\boldsymbol{\xi}_i)$ pela **condição de translação de corpo rígido 3D** e pela **condição de temperatura uniforme** (com correção automática $+1$ na diagonal para domínios externos ilimitados):
+- **Elementos singulares ($\boldsymbol{\xi} \in \Gamma_e$)**: o domínio intrínseco é subdividido em subtriângulos irradiando do nó singular (2, 3 ou 4 subtriângulos em `quad9`; 1 ou 2 em `tri6`) e integrado pela **transformação polar / quadrilátero colapsado de Lachat–Watson** ($8 \times 8$ pontos de Gauss por subtriângulo). O fator Jacobiano polar $O(r)$ cancela analiticamente todas as singularidades fracas $O(1/r)$ de $U_{ij}^{\ast}$, $U_{44}^{\ast}$ e $Q_i^{\ast}$ (inclusive para `k = local_node`!) e regulariza $P_i^{\ast} = O(1)$.
+- **Blocos diagonais fortemente singulares de $[\mathbf{H}]$**: os blocos $3 \times 3$ mecânicos e $1 \times 1$ térmico na diagonal $(i, i)$ são obtidos simultaneamente com os coeficientes de salto geométrico $\mathbf{c}(\boldsymbol{\xi}_i)$ pela **condição de translação de corpo rígido 3D** e pela **condição de temperatura uniforme** (com correção automática $+1$ na diagonal para domínios externos ilimitados).
+
+Para domínios internos limitados, esses blocos diagonais escrevem-se diretamente como:
 
 $$
 \mathbf{H}_{\mathrm{mec}}^{ii} = -\sum_{j \neq i} \mathbf{H}_{\mathrm{mec}}^{ij}, \qquad H_{44}^{ii} = -\sum_{j \neq i} H_{44}^{ij}
@@ -178,11 +180,11 @@ $$
 A partir das deformações no plano tangente $(\varepsilon'_{11}, \varepsilon'_{22}, \varepsilon'_{12})$ obtidas pelas derivadas superficiais dos deslocamentos $\mathbf{u}' = \mathbf{L}\mathbf{u}$, elimina-se $\varepsilon'_{33}$ na lei 3D de **Duhamel–Neumann**, resultando nas tensões tangenciais locais:
 
 $$
-\sigma'_{11} = \frac{2G}{1 - \nu}\,\varepsilon'_{11} + \frac{2G\nu}{1 - \nu}\,\varepsilon'_{22} + \frac{\nu}{1 - \nu}\,\sigma'_{33} - \frac{E\alpha_t}{1 - \nu}\,\theta
+\sigma'_{11} = \frac{2G}{1 - \nu}\varepsilon'_{11} + \frac{2G\nu}{1 - \nu}\varepsilon'_{22} + \frac{\nu}{1 - \nu}\sigma'_{33} - \frac{E\alpha_t}{1 - \nu}\theta
 $$
 
 $$
-\sigma'_{22} = \frac{2G}{1 - \nu}\,\varepsilon'_{22} + \frac{2G\nu}{1 - \nu}\,\varepsilon'_{11} + \frac{\nu}{1 - \nu}\,\sigma'_{33} - \frac{E\alpha_t}{1 - \nu}\,\theta, \qquad \sigma'_{12} = 2G\,\varepsilon'_{12}
+\sigma'_{22} = \frac{2G}{1 - \nu}\varepsilon'_{22} + \frac{2G\nu}{1 - \nu}\varepsilon'_{11} + \frac{\nu}{1 - \nu}\sigma'_{33} - \frac{E\alpha_t}{1 - \nu}\theta, \qquad \sigma'_{12} = 2G\varepsilon'_{12}
 $$
 
 Por fim, o tensor local é rotacionado de volta às coordenadas globais ($\boldsymbol{\sigma} = \mathbf{L}^T \boldsymbol{\sigma}' \mathbf{L}$, ordenação de Cauchy `1=xx, 2=yy, 3=zz, 4=xy, 5=yz, 6=zx`), mediado sobre todos os elementos incidentes no nó, e diagonalizado analiticamente (Cardano) para obter as tensões principais $\sigma_1 \ge \sigma_2 \ge \sigma_3$ e a tensão equivalente de von Mises $\sigma_{\mathrm{vm}}$.
@@ -290,7 +292,7 @@ Outros alvos úteis do `Makefile`:
 
 | Arquivo | Conteúdo |
 | :--- | :--- |
-| `saidaTermoEstatica3D.dat` | Relatório completo: eco dos dados, balanço global ($\int \mathbf{t}\,\mathrm{d}\Gamma$, $\int \mathbf{x}\times\mathbf{t}\,\mathrm{d}\Gamma$, $\int q_n\,\mathrm{d}\Gamma$), deslocamentos/temperaturas nodais, trações/fluxos por elemento, tensões no contorno e todos os campos nos pontos internos. |
+| `saidaTermoEstatica3D.dat` | Relatório completo: eco dos dados, balanço global ($\int \mathbf{t} \mspace{3mu} \mathrm{d}\Gamma$, $\int \mathbf{x}\times\mathbf{t} \mspace{3mu} \mathrm{d}\Gamma$, $\int q_n \mspace{3mu} \mathrm{d}\Gamma$), deslocamentos/temperaturas nodais, trações/fluxos por elemento, tensões no contorno e todos os campos nos pontos internos. |
 | `bound_results.dat` | Tabela por nó de contorno (`NODE, X, Y, Z, UX, UY, UZ, THETA, TX, TY, TZ, QN, BC_X, BC_Y, BC_Z, BC_T`). |
 | `stresses.dat` | Tensões nodais no contorno via *Traction-Recovery 3D* (`NODE, X, Y, Z, SXX, SYY, SZZ, SXY, SYZ, SZX, SVM, S1, S2, S3, THETA`). |
 | `internal_points.dat` | Campos completos nos pontos internos (`PT, X, Y, Z, UX, UY, UZ, THETA, QX, QY, QZ, SXX..SZX, SVM, S1, S2, S3`). |
@@ -320,12 +322,12 @@ A filosofia didática do projeto garante que, para simular **qualquer outra geom
 
 ### 7.1 Solução Analítica Fechada (Timoshenko & Goodier, 1970, Cap. 14)
 
-O benchmark padrão considera o oitante simétrico ($x, y, z \ge 0$) de uma esfera espessa vazada de raio interno $a = 1{,}0\,\mathrm{m}$ e raio externo $b = 2{,}0\,\mathrm{m}$, em aço isotrópico ($G = 80\,000\,\mathrm{MPa}$, $E = 200\,000\,\mathrm{MPa}$, $\nu = 0{,}25$, $k_t = 50\,\mathrm{W/(m\cdot K)}$, $\alpha_t = 1{,}2\times 10^{-5}\,\mathrm{K}^{-1}$), livre de trações em $r = a$ e $r = b$, com $\Theta_a = 100\,\mathrm{K}$, $\Theta_b = 0\,\mathrm{K}$ e simetria lisa/adiabática nos planos coordenados $x=0$, $y=0$ e $z=0$.
+O benchmark padrão considera o oitante simétrico ($x, y, z \ge 0$) de uma esfera espessa vazada de raio interno $a = 1{,}0 \mspace{3mu} \mathrm{m}$ e raio externo $b = 2{,}0 \mspace{3mu} \mathrm{m}$, em aço isotrópico ($G = 80 \mspace{3mu} 000 \mspace{3mu} \mathrm{MPa}$, $E = 200 \mspace{3mu} 000 \mspace{3mu} \mathrm{MPa}$, $\nu = 0{,}25$, $k_t = 50 \mspace{3mu} \mathrm{W/(m\cdot K)}$, $\alpha_t = 1{,}2\times 10^{-5} \mspace{3mu} \mathrm{K}^{-1}$), livre de trações em $r = a$ e $r = b$, com $\Theta_a = 100 \mspace{3mu} \mathrm{K}$, $\Theta_b = 0 \mspace{3mu} \mathrm{K}$ e simetria lisa/adiabática nos planos coordenados $x=0$, $y=0$ e $z=0$.
 
-Com $\Delta\Theta = \Theta_a - \Theta_b$, $C_1 = \frac{b\Theta_b - a\Theta_a}{b - a}$, $C_2 = \frac{ab\Delta\Theta}{b - a}$ e $I(r) = \int_a^r \theta(\rho)\rho^2\,\mathrm{d}\rho = C_1\frac{r^3 - a^3}{3} + C_2\frac{r^2 - a^2}{2}$, a solução exata 3D é:
+Com $\Delta\Theta = \Theta_a - \Theta_b$, $C_1 = \frac{b\Theta_b - a\Theta_a}{b - a}$, $C_2 = \frac{ab\Delta\Theta}{b - a}$ e $I(r) = \int_a^r \theta(\rho)\rho^2 \mspace{3mu} \mathrm{d}\rho = C_1\frac{r^3 - a^3}{3} + C_2\frac{r^2 - a^2}{2}$, a solução exata 3D é:
 
 $$
-\theta(r) = C_1 + \frac{C_2}{r}, \qquad q_r(r) = \frac{k_t\,a b\,\Delta\Theta}{(b - a)\,r^2}
+\theta(r) = C_1 + \frac{C_2}{r}, \qquad q_r(r) = \frac{k_t a b \Delta\Theta}{(b - a) r^2}
 $$
 
 $$
@@ -333,15 +335,15 @@ u_r(r) = \frac{\beta_t}{r^2}I(r) + \frac{\alpha_t}{1 - \nu}\left[2(1 - 2\nu)r + 
 $$
 
 $$
-\sigma_{rr}(r) = \frac{E\alpha_t\Delta\Theta}{1 - \nu}\,\frac{ab}{b^3 - a^3}\left[(a + b) - \frac{a^2 + ab + b^2}{r} + \frac{a^2 b^2}{r^3}\right]
+\sigma_{rr}(r) = \frac{E\alpha_t\Delta\Theta}{1 - \nu}\frac{ab}{b^3 - a^3}\left[(a + b) - \frac{a^2 + ab + b^2}{r} + \frac{a^2 b^2}{r^3}\right]
 $$
 
 $$
-\sigma_{\vartheta\vartheta}(r) = \sigma_{\varphi\varphi}(r) = \frac{E\alpha_t\Delta\Theta}{1 - \nu}\,\frac{ab}{b^3 - a^3}\left[(a + b) - \frac{a^2 + ab + b^2}{2r} - \frac{a^2 b^2}{2r^3}\right]
+\sigma_{\vartheta\vartheta}(r) = \sigma_{\varphi\varphi}(r) = \frac{E\alpha_t\Delta\Theta}{1 - \nu}\frac{ab}{b^3 - a^3}\left[(a + b) - \frac{a^2 + ab + b^2}{2r} - \frac{a^2 b^2}{2r^3}\right]
 $$
 
 $$
-\sigma_{ij}(\mathbf{x}) = \sigma_{\vartheta\vartheta}(r)\,\delta_{ij} + \left(\sigma_{rr}(r) - \sigma_{\vartheta\vartheta}(r)\right)\frac{x_i x_j}{r^2}, \qquad \sigma_{\mathrm{vm}}(r) = \lvert \sigma_{\vartheta\vartheta}(r) - \sigma_{rr}(r) \rvert
+\sigma_{ij}(\mathbf{x}) = \sigma_{\vartheta\vartheta}(r) \delta_{ij} + \left(\sigma_{rr}(r) - \sigma_{\vartheta\vartheta}(r)\right)\frac{x_i x_j}{r^2}, \qquad \sigma_{\mathrm{vm}}(r) = \lvert \sigma_{\vartheta\vartheta}(r) - \sigma_{rr}(r) \rvert
 $$
 
 ### 7.2 Malha Curva Mista (`quad9` + `tri6`) e Campos Termoelásticos 3D
@@ -371,9 +373,9 @@ A comparação direta contra a solução analítica exata 3D da esfera vazada (`
 ![Validação Analítica 3D — Esfera Espessa Vazada](validacao_esfera_3d.png)
 
 **Interpretação física dos resultados:**
-- O aquecimento da face interna ($\Theta_a = 100\,\mathrm{K}$) gera um perfil hiperbólico de temperatura $\theta \propto 1/r$ e fluxo de calor $q_r \propto 1/r^2$ ($10\,000\,\mathrm{W/m}^2$ em $r=a$ decaindo para $2\,500\,\mathrm{W/m}^2$ em $r=b$), com conservação global de energia confirmada pela integral $\int_{\Gamma} q_n\,\mathrm{d}\Gamma \approx 0$;
-- A expansão térmica da região interna quente é restringida pela casca externa mais fria, produzindo **compressão circunferencial máxima** na parede interna ($\sigma_{\vartheta\vartheta}(a) = -228{,}57\,\mathrm{MPa}$), **tração circunferencial** na parede externa ($\sigma_{\vartheta\vartheta}(b) = +91{,}43\,\mathrm{MPa}$) e **compressão radial** na parede ($\sigma_{rr} < 0$, anulando-se em $r = a$ e $r = b$);
-- No raio intermediário $r \approx 1{,}32\,\mathrm{m}$ onde $\sigma_{rr}(r) = \sigma_{\vartheta\vartheta}(r) \approx -51{,}5\,\mathrm{MPa}$, o estado de tensão é puramente hidrostático e a tensão equivalente de von Mises anula-se ($\sigma_{\mathrm{vm}} \to 0$).
+- O aquecimento da face interna ($\Theta_a = 100 \mspace{3mu} \mathrm{K}$) gera um perfil hiperbólico de temperatura $\theta \propto 1/r$ e fluxo de calor $q_r \propto 1/r^2$ ($10 \mspace{3mu} 000 \mspace{3mu} \mathrm{W/m}^2$ em $r=a$ decaindo para $2 \mspace{3mu} 500 \mspace{3mu} \mathrm{W/m}^2$ em $r=b$), com conservação global de energia confirmada pela integral $\int_{\Gamma} q_n \mspace{3mu} \mathrm{d}\Gamma \approx 0$;
+- A expansão térmica da região interna quente é restringida pela casca externa mais fria, produzindo **compressão circunferencial máxima** na parede interna ($\sigma_{\vartheta\vartheta}(a) = -228{,}57 \mspace{3mu} \mathrm{MPa}$), **tração circunferencial** na parede externa ($\sigma_{\vartheta\vartheta}(b) = +91{,}43 \mspace{3mu} \mathrm{MPa}$) e **compressão radial** na parede ($\sigma_{rr} < 0$, anulando-se em $r = a$ e $r = b$);
+- No raio intermediário $r \approx 1{,}32 \mspace{3mu} \mathrm{m}$ onde $\sigma_{rr}(r) = \sigma_{\vartheta\vartheta}(r) \approx -51{,}5 \mspace{3mu} \mathrm{MPa}$, o estado de tensão é puramente hidrostático e a tensão equivalente de von Mises anula-se ($\sigma_{\mathrm{vm}} \to 0$).
 
 Além da esfera vazada, a implementação foi validada por uma bateria de testes unitários automatizados:
 1. **Derivadas dos núcleos internos via diferenças finitas de 4ª ordem**: concordância de $1{,}6\times 10^{-16}$ em $\mathbf{u}$, $0{,}0$ em $\theta$, $4{,}9\times 10^{-12}$ em $\mathbf{q}$ e $3{,}8\times 10^{-12}$ em $\boldsymbol{\sigma}$;
