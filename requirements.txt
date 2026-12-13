@@ -1,0 +1,8 @@
+numpy
+matplotlib
+meshio
+gmsh
+graphviz
+ipykernel
+nbclient
+nbformat

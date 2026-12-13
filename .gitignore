@@ -1,0 +1,14 @@
+# Fortran build artifacts
+*.o
+*.obj
+*.mod
+*.smod
+*.exe
+thermostatic3d
+test_thermostatic3d
+
+# Python virtual environment, caches & Jupyter
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
